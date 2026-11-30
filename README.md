@@ -166,4 +166,4 @@ Cette application est un exercice de laboratoire, et non un service de calcul du
 
 ## Licence
 
-Aucune licence n'est définie pour le moment. Sauf indication contraire de son auteur, le code demeure protégé par le droit d'auteur ; demandez l'autorisation avant toute réutilisation ou redistribution.
+Ce projet est distribué sous la licence **MIT** ; consultez le fichier [LICENSE](LICENSE). Cette licence open source permissive autorise l'utilisation, la modification et la redistribution, à condition de conserver l'avis de droit d'auteur et le texte de la licence. Pour un travail académique, veuillez également citer l'auteur et référencer ce dépôt.
