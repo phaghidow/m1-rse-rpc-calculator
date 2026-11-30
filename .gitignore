@@ -1,0 +1,11 @@
+# Build outputs
+*.o
+calculator_client
+calculator_server
+core
+core.*
+
+# Editor and operating-system files
+.DS_Store
+Thumbs.db
+.vscode/

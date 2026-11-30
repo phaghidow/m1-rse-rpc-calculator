@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-labelledby="title description">
+  <title id="title">Architecture de la calculatrice distribuée RPC</title>
+  <desc id="description">Le client C envoie un appel via son stub RPC. rpcbind aide à découvrir le service ; les données sont transportées sur UDP vers le serveur, qui répartit la requête vers les opérations mathématiques et retourne un résultat via XDR.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8fbff"/>
+      <stop offset="1" stop-color="#eef4ff"/>
+    </linearGradient>
+    <linearGradient id="client" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2563eb"/>
+      <stop offset="1" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="server" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f766e"/>
+      <stop offset="1" stop-color="#115e59"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#183153" flood-opacity=".12"/>
+    </filter>
+    <marker id="arrow-blue" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M1 1l9 5-9 5" fill="none" stroke="#3b82f6" stroke-width="2"/>
+    </marker>
+    <marker id="arrow-teal" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M1 1l9 5-9 5" fill="none" stroke="#14b8a6" stroke-width="2"/>
+    </marker>
+    <style>
+      text { font-family: Inter, "Segoe UI", Arial, sans-serif; }
+      .small { font-size: 15px; fill: #64748b; }
+      .label { font-size: 16px; font-weight: 600; fill: #334155; }
+      .card { fill: #fff; stroke: #e2e8f0; stroke-width: 1.5; }
+      .step { font-size: 14px; font-weight: 700; fill: #fff; }
+    </style>
+  </defs>
+  <rect width="1200" height="680" rx="28" fill="url(#background)"/>
+  <text x="600" y="58" text-anchor="middle" font-size="29" font-weight="750" fill="#0f172a">Une calculatrice, deux processus, un appel distant</text>
+  <text x="600" y="88" text-anchor="middle" font-size="16" fill="#64748b">ONC RPC · C · XDR · rpcbind</text>
+
+  <rect x="58" y="142" width="398" height="432" rx="22" fill="#eff6ff" stroke="#bfdbfe" stroke-width="2"/>
+  <rect x="744" y="142" width="398" height="432" rx="22" fill="#f0fdfa" stroke="#99f6e4" stroke-width="2"/>
+  <text x="257" y="178" text-anchor="middle" font-size="19" font-weight="750" fill="#1e40af">MACHINE CLIENT</text>
+  <text x="943" y="178" text-anchor="middle" font-size="19" font-weight="750" fill="#115e59">MACHINE SERVEUR</text>
+
+  <g filter="url(#shadow)">
+    <rect x="92" y="213" width="330" height="95" rx="15" class="card"/>
+    <rect x="92" y="337" width="330" height="95" rx="15" class="card"/>
+    <rect x="92" y="461" width="330" height="77" rx="15" class="card"/>
+    <rect x="778" y="213" width="330" height="95" rx="15" class="card"/>
+    <rect x="778" y="337" width="330" height="95" rx="15" class="card"/>
+    <rect x="778" y="461" width="330" height="77" rx="15" class="card"/>
+  </g>
+
+  <rect x="92" y="213" width="8" height="95" rx="4" fill="url(#client)"/>
+  <text x="119" y="250" font-size="19" font-weight="700" fill="#0f172a">Programme client</text>
+  <text x="119" y="279" class="small">Saisie · choix de l'opération</text>
+  <rect x="92" y="337" width="8" height="95" rx="4" fill="url(#client)"/>
+  <text x="119" y="374" font-size="19" font-weight="700" fill="#0f172a">Stub client · calculator_clnt.c</text>
+  <text x="119" y="403" class="small">Prépare l'appel distant</text>
+  <rect x="92" y="461" width="8" height="77" rx="4" fill="url(#client)"/>
+  <text x="119" y="494" font-size="19" font-weight="700" fill="#0f172a">XDR · calculator_xdr.c</text>
+  <text x="119" y="520" class="small">Encode les arguments</text>
+
+  <rect x="778" y="213" width="8" height="95" rx="4" fill="url(#server)"/>
+  <text x="805" y="250" font-size="19" font-weight="700" fill="#0f172a">rpcbind</text>
+  <text x="805" y="279" class="small">Découverte · à part de l'appel</text>
+  <rect x="778" y="337" width="8" height="95" rx="4" fill="url(#server)"/>
+  <text x="805" y="374" font-size="19" font-weight="700" fill="#0f172a">Dispatcher · calculator_svc.c</text>
+  <text x="805" y="403" class="small">Reçoit et distribue l'appel</text>
+  <rect x="778" y="461" width="8" height="77" rx="4" fill="url(#server)"/>
+  <text x="805" y="494" font-size="19" font-weight="700" fill="#0f172a">Service · calculator_server.c</text>
+  <text x="805" y="520" class="small">Calcule et renvoie le résultat</text>
+
+  <path d="M257 310v20" fill="none" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+  <path d="M257 434v20" fill="none" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+  <path d="M943 434v20" fill="none" stroke="#14b8a6" stroke-width="2.5" marker-end="url(#arrow-teal)"/>
+
+  <path d="M432 494h323" fill="none" stroke="#3b82f6" stroke-width="3" marker-end="url(#arrow-blue)"/>
+  <path d="M755 516H432" fill="none" stroke="#14b8a6" stroke-width="2.5" stroke-dasharray="8 7" marker-end="url(#arrow-teal)"/>
+  <rect x="501" y="424" width="183" height="43" rx="21" fill="#fff" stroke="#cbd5e1"/>
+  <text x="592" y="442" text-anchor="middle" class="label">ONC RPC · UDP</text>
+  <text x="592" y="460" text-anchor="middle" font-size="12" fill="#64748b">XDR · requête / réponse</text>
+
+  <circle cx="87" cy="620" r="13" fill="#2563eb"/><text x="87" y="625" text-anchor="middle" class="step">1</text>
+  <text x="109" y="625" class="small">Le client appelle l'opération</text>
+  <circle cx="397" cy="620" r="13" fill="#2563eb"/><text x="397" y="625" text-anchor="middle" class="step">2</text>
+  <text x="419" y="625" class="small">XDR encode les données</text>
+  <circle cx="701" cy="620" r="13" fill="#0f766e"/><text x="701" y="625" text-anchor="middle" class="step">3</text>
+  <text x="723" y="625" class="small">Le serveur calcule</text>
+  <circle cx="956" cy="620" r="13" fill="#0f766e"/><text x="956" y="625" text-anchor="middle" class="step">4</text>
+  <text x="978" y="625" class="small">Résultat retourné</text>
+</svg>
