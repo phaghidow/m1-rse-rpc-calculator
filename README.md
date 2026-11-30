@@ -10,7 +10,7 @@ Module **Systems & Network Administration**
 [![Langage](https://img.shields.io/badge/langage-C-00599C?logo=c)](https://en.cppreference.com/w/c)
 [![RPC](https://img.shields.io/badge/protocole-ONC%20RPC-386CB0)](https://www.rfc-editor.org/rfc/rfc5531)
 [![Transport](https://img.shields.io/badge/transport-UDP%20%7C%20TCP-176B87)](#architecture)
-[![Plateforme](https://img.shields.io/badge/test%C3%A9%20sur-Debian%20%7C%20Ubuntu%20%7C%20WSL-A81D33?logo=debian)](#pr%C3%A9requis)
+[![Plateforme cible](https://img.shields.io/badge/cible-Debian%20%7C%20Ubuntu%20%7C%20WSL-A81D33?logo=debian)](#pr%C3%A9requis)
 
 </div>
 
